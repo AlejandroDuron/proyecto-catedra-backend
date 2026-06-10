@@ -1,0 +1,199 @@
+:root {
+  --color-page-bg: #E8E8E8;
+  --color-app-bg: #F2F2F2;
+  --color-card-bg: #FFFFFF;
+  --color-sidebar-bg: #F5F5F5;
+  --color-active-item-bg: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B6B6B;
+  --color-text-muted: #B0B0B0;
+  --color-text-disabled: #D0D0D0;
+  --color-accent-green: #5DBF8A;
+  --color-accent-green-bg: #EAF7F0;
+  --color-accent-green-text: #2E8A5A;
+  --color-accent-red: #F07070;
+  --color-accent-red-bg: #FEF0F0;
+  --color-accent-orange: #F5893A;
+  --color-accent-orange-bg: #FEF3EA;
+  --color-accent-blue: #4B6EF5;
+  --color-accent-blue-mid: #7B9BFF;
+  --color-accent-blue-light: #B8CAFF;
+  --color-accent-yellow: #FBBF24;
+  --color-accent-pink: #E85B8A;
+  --color-border: #E4E4E4;
+  --color-border-active: #CECECE;
+  --color-shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --color-shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --color-shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+  --color-nav-active-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-page-bg);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-page-bg);
+  color: var(--color-text-primary);
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.desktop-spacer {
+  width: calc(100% - 280px);
+  margin-left: 280px;
+}
+
+.sidebar {
+  background: var(--color-sidebar-bg);
+}
+
+.main-panel {
+  min-height: calc(100vh - 128px);
+  background: var(--color-card-bg);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.5);
+  color: var(--color-text-primary);
+}
+
+.nav-item.is-active {
+  background: var(--color-active-item-bg);
+  color: var(--color-text-primary);
+  box-shadow: var(--color-nav-active-shadow);
+  font-weight: 600;
+}
+
+.nav-subitem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.nav-subitem:hover {
+  background: rgba(255,255,255,0.5);
+  color: var(--color-text-primary);
+}
+
+.nav-subitem.is-active {
+  background: var(--color-active-item-bg);
+  color: var(--color-text-primary);
+  box-shadow: var(--color-nav-active-shadow);
+  font-weight: 600;
+}
+
+.nav-chevron {
+  margin-left: auto;
+  transition: transform 180ms ease;
+}
+
+.nav-group[data-open="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-group[data-open="false"] .nav-children {
+  display: none;
+}
+
+.page-title {
+  letter-spacing: -0.01em;
+}
+
+.kpi-card {
+  min-height: 206px;
+}
+
+.kpi-card-small {
+  min-height: 95px;
+}
+
+.sparkline {
+  pointer-events: none;
+}
+
+.table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: #CECECE transparent;
+}
+
+.table-wrap::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+  background: #CECECE;
+  border-radius: 999px;
+}
+
+.vehicle-row .row-actions {
+  opacity: 0;
+}
+
+.vehicle-row:hover .row-actions,
+.vehicle-row:focus-within .row-actions {
+  opacity: 1;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+  }
+
+  .desktop-spacer {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .main-panel {
+    min-height: 640px;
+  }
+}

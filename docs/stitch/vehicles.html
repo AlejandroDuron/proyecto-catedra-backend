@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="es" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Gestión de Vehículos - Zentra</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#1a1a1a",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#333333",
+                        "on-primary-container": "#ffffff",
+                        "secondary": "#f39c12",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#fdf3e8",
+                        "on-secondary-container": "#b9770e",
+                        "tertiary": "#2ecc71",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#eafaf1",
+                        "on-tertiary-container": "#239b56",
+                        "error": "#e74c3c",
+                        "on-error": "#ffffff",
+                        "error-container": "#fadbd8",
+                        "on-error-container": "#b03a2e",
+                        "background": "#e8e8e8",
+                        "on-background": "#1a1a1a",
+                        "surface": "#ffffff",
+                        "on-surface": "#1a1a1a",
+                        "surface-variant": "#f4f3f3",
+                        "on-surface-variant": "#666666",
+                        "outline": "#dadada",
+                        "outline-variant": "#e8e8e8",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f4f3f3",
+                        "surface-container": "#f9f9f9",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container-highest": "#dadada",
+                        "inverse-surface": "#1a1a1a",
+                        "inverse-on-surface": "#ffffff",
+                        "inverse-primary": "#cccccc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "container-max": "1440px",
+                        "stack-md": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "stack-xs": "4px",
+                        "sidebar-width": "280px",
+                        "stack-lg": "24px",
+                        "stack-xl": "32px",
+                        "stack-2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "sans": ["DM Sans", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    "fontSize": {
+                        "xs": ["12px", { "lineHeight": "16px" }],
+                        "sm": ["14px", { "lineHeight": "20px" }],
+                        "base": ["16px", { "lineHeight": "24px" }],
+                        "lg": ["18px", { "lineHeight": "28px" }],
+                        "xl": ["20px", { "lineHeight": "28px" }],
+                        "2xl": ["24px", { "lineHeight": "32px" }],
+                        "3xl": ["30px", { "lineHeight": "36px" }],
+                        "4xl": ["36px", { "lineHeight": "40px" }],
+                        "5xl": ["48px", { "lineHeight": "1" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'DM Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-[#F5F5F5] border-r border-outline-variant flex flex-col h-full py-stack-lg z-50 hidden md:flex rounded-br-2xl rounded-tr-2xl shadow-sm">
+<div class="px-gutter mb-stack-2xl flex items-center gap-stack-sm"><!-- Shield Logo (quadrant cutout style) -->
+<svg fill="none" height="32" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg" class="">
+<circle cx="16" cy="16" fill="#1A1A1A" r="16"></circle>
+<path d="M16 2V16H30C30 8.26801 23.732 2 16 2Z" fill="#E8E8E8"></path>
+<path d="M16 30V16H2C2 23.732 8.26801 30 16 30Z" fill="#E8E8E8"></path>
+<line stroke="#1A1A1A" stroke-width="1.5" x1="16" x2="16" y1="2" y2="30"></line>
+<line stroke="#1A1A1A" stroke-width="1.5" x1="2" x2="30" y1="16" y2="16"></line>
+</svg>
+<h1 class="text-xl font-medium tracking-tight text-primary">FleetControl</h1></div>
+<nav class="flex-1 flex flex-col font-medium text-sm gap-1 px-4">
+<!-- Dashboard -->
+<a class="flex items-center gap-[10px] text-on-surface-variant hover:bg-white/50 px-[10px] py-[10px] rounded-[10px] transition-all duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+                Dashboard
+            </a>
+<!-- Vehicles (Active) -->
+<a class="flex items-center gap-[10px] bg-white text-primary px-[10px] py-[10px] rounded-[10px] transition-all duration-200 shadow-[0_2px_10px_rgba(0,0,0,0.05)] font-bold text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="directions_car">directions_car</span>
+                Vehicles
+            </a>
+<!-- Fleets -->
+<a class="flex items-center gap-[10px] text-on-surface-variant hover:bg-white/50 px-[10px] py-[10px] rounded-[10px] transition-all duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+                Fleets
+            </a>
+<!-- Drivers -->
+<a class="flex items-center gap-[10px] text-on-surface-variant hover:bg-white/50 px-[10px] py-[10px] rounded-[10px] transition-all duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+                Drivers
+            </a>
+<!-- Routes -->
+<a class="flex items-center gap-[10px] text-on-surface-variant hover:bg-white/50 px-[10px] py-[10px] rounded-[10px] transition-all duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="route">route</span>
+                Routes
+            </a>
+<!-- Fuel -->
+<a class="flex items-center gap-[10px] text-on-surface-variant hover:bg-white/50 px-[10px] py-[10px] rounded-[10px] transition-all duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="local_gas_station">local_gas_station</span>
+                Fuel
+            </a>
+<!-- Maintenance -->
+<a class="flex items-center gap-[10px] text-on-surface-variant hover:bg-white/50 px-[10px] py-[10px] rounded-[10px] transition-all duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="build">build</span>
+                Maintenance
+            </a>
+</nav>
+<div class="mt-auto px-4 font-medium text-sm text-on-surface-variant">
+<a class="flex items-center gap-stack-md hover:bg-surface-container-low hover:text-on-surface px-4 py-3 rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-0 md:ml-[280px] flex flex-col h-screen overflow-hidden bg-background relative">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center mb-8 px-8 pt-8 flex-shrink-0">
+<h1 class="text-4xl tracking-tight text-on-surface">Gestión de <span class="font-bold">Vehículos</span></h1>
+<div class="flex items-center gap-4 bg-white px-4 py-2 rounded-full shadow-sm">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<div class="w-px h-4 bg-outline-variant/50"></div>
+<div class="flex items-center gap-2 cursor-pointer">
+<span class="text-sm font-medium">Today</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+<div class="w-px h-4 bg-outline-variant/50"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcPvM0-I78ZcAVnjSsTgbzEwY1I8GJIeADCEtcC7ZVM4hVm4N9Tnh9ycWh99ATGX1BpYuEvpMXnfK4iEpBKUgKPrxdAFl4lJp8tX15SljJZL7NK5zfhkb4K9lyjWa16IzgE_6H3c0i74YLoOe42m0Ic_c5JXywAvPyndv0-h_mlhgvpOg9HmRlwqGJMjK1zFeFiRL_Y14O4kgg1WgjJ_d4uYp1UFUqQmLQ1vS8FzDMwBXg3av6ASjaLofYBLjfalv4wxbqshbUCQ">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto px-8 pb-8">
+<div class="max-w-[1200px] mx-auto h-full flex flex-col">
+<!-- Page Header & Actions -->
+
+<!-- Data Table Container -->
+<div class="bg-surface rounded-2xl p-6 shadow-sm flex-1 flex flex-col border border-outline-variant">
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<!-- Header -->
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="py-4 px-4 text-xs font-medium text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Placa</th>
+<th class="py-4 px-4 text-xs font-medium text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Marca/Modelo</th>
+<th class="py-4 px-4 text-xs font-medium text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Año</th>
+<th class="py-4 px-4 text-xs font-medium text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Tipo</th>
+<th class="py-4 px-4 text-xs font-medium text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Estado</th>
+<th class="py-4 px-4 text-xs font-medium text-on-surface-variant uppercase tracking-wider whitespace-nowrap">Combustible</th>
+<th class="py-4 px-4 text-xs font-medium text-on-surface-variant uppercase tracking-wider whitespace-nowrap text-right">Capacidad</th>
+<th class="py-4 px-4 text-xs font-medium text-on-surface-variant uppercase tracking-wider whitespace-nowrap text-right">Kilometraje</th>
+<th class="py-4 px-4 text-xs font-medium text-on-surface-variant uppercase tracking-wider whitespace-nowrap text-center">Acciones</th>
+</tr>
+</thead>
+<!-- Body -->
+<tbody class="text-sm text-on-surface divide-y divide-outline-variant">
+<!-- Row 1: Disponible -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4 font-mono font-medium text-lg">P123456</td>
+<td class="py-4 px-4 font-medium">Toyota Hilux</td>
+<td class="py-4 px-4 text-on-surface-variant">2022</td>
+<td class="py-4 px-4 text-on-surface-variant">Pickup</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E8F8F5] text-[#117A65] text-xs font-bold uppercase tracking-wider">
+                                            Disponible
+                                        </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-20 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 80%"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant w-8">80%</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right text-on-surface-variant">1,200 kg</td>
+<td class="py-4 px-4 text-right font-mono text-on-surface-variant">35,000 km</td>
+<td class="py-4 px-4 text-center">
+<div class="flex justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-full hover:bg-outline-variant flex items-center justify-center text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2: En Ruta -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4 font-mono font-medium text-lg">C889102</td>
+<td class="py-4 px-4 font-medium">Freightliner M2</td>
+<td class="py-4 px-4 text-on-surface-variant">2020</td>
+<td class="py-4 px-4 text-on-surface-variant">Camión</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EBF5FB] text-[#2874A6] text-xs font-bold uppercase tracking-wider">
+                                            En Ruta
+                                        </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-20 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 35%"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant w-8">35%</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right text-on-surface-variant">8,500 kg</td>
+<td class="py-4 px-4 text-right font-mono text-on-surface-variant">142,000 km</td>
+<td class="py-4 px-4 text-center">
+<div class="flex justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-full hover:bg-outline-variant flex items-center justify-center text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Mantenimiento -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4 font-mono font-medium text-lg">V445123</td>
+<td class="py-4 px-4 font-medium">Ford Transit</td>
+<td class="py-4 px-4 text-on-surface-variant">2023</td>
+<td class="py-4 px-4 text-on-surface-variant">Van</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#FDEDEC] text-[#CB4335] text-xs font-bold uppercase tracking-wider">
+                                            Mantenimiento
+                                        </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-20 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 100%"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant w-8">100%</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right text-on-surface-variant">2,000 kg</td>
+<td class="py-4 px-4 text-right font-mono text-on-surface-variant">12,500 km</td>
+<td class="py-4 px-4 text-center">
+<div class="flex justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-full hover:bg-outline-variant flex items-center justify-center text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Pendiente -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4 font-mono font-medium text-lg">P882931</td>
+<td class="py-4 px-4 font-medium">Nissan Frontier</td>
+<td class="py-4 px-4 text-on-surface-variant">2021</td>
+<td class="py-4 px-4 text-on-surface-variant">Pickup</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#FEF9E7] text-[#B9770E] text-xs font-bold uppercase tracking-wider">
+                                            Pendiente
+                                        </span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-20 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 60%"></div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant w-8">60%</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right text-on-surface-variant">1,100 kg</td>
+<td class="py-4 px-4 text-right font-mono text-on-surface-variant">55,200 km</td>
+<td class="py-4 px-4 text-center">
+<div class="flex justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 rounded-full hover:bg-outline-variant flex items-center justify-center text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="pt-4 mt-auto border-t border-outline-variant flex justify-between items-center">
+<span class="text-sm text-on-surface-variant">Mostrando 4 de 128 vehículos</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface border border-outline-variant hover:bg-surface-container-low text-on-surface-variant disabled:opacity-50 transition-colors shadow-sm" disabled="">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-surface border border-outline-variant hover:bg-surface-container-low text-on-surface-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>

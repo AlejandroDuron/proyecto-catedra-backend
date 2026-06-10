@@ -92,11 +92,12 @@ class VehicleRouteController extends Controller
             ->when($request->has('status'), function ($query) use ($request) {
                 $query->where('status', $request->input('status'));
             })
+            ->latest('id')
             ->paginate(16);
 
         $vehicleRoutes->each(fn($vr) => $this->syncStatus($vr));
 
-        return response()->json(VehicleRouteResource::collection($vehicleRoutes), 200);
+        return VehicleRouteResource::collection($vehicleRoutes);
     }
 
     /**

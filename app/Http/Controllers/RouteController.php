@@ -160,15 +160,16 @@ class RouteController extends Controller
 
         if ($request->boolean('trashed')) {
             $routes = $query->onlyTrashed()->get();
-            return response()->json(RouteResource::collection($routes), 200);
+            return response()->json(['data' => RouteResource::collection($routes)], 200);
         }
 
         $routes = $query
             ->when($request->has('origin'), fn($q) => $q->where('origin', 'like', $request->input('origin') . '%'))
             ->when($request->has('destination'), fn($q) => $q->where('destination', 'like', $request->input('destination') . '%'))
+            ->latest('id')
             ->paginate(16);
 
-        return response()->json(RouteResource::collection($routes), 200);
+        return RouteResource::collection($routes);
     }
 
     /**

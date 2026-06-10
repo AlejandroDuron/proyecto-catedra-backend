@@ -114,8 +114,8 @@ class VehicleController extends Controller
         $vehicles = Vehicle::query();
 
         if ($request->boolean('trashed')) {
-            $trashedVehicles = $vehicles->onlyTrashed()->paginate(16);
-            return response()->json(VehicleResource::collection($trashedVehicles), 200);
+            $trashedVehicles = $vehicles->onlyTrashed()->latest('id')->paginate(16);
+            return VehicleResource::collection($trashedVehicles);
         } 
 
         // Considerare cuales de estos filtros realmente ayudan al negocio
@@ -135,9 +135,10 @@ class VehicleController extends Controller
             })->when($request->has('mileage'), function ($query) use ($request) {
                 $query->where('current_mileage', 'like', $request->input('mileage') . '%');
             })
+            ->latest('id')
             ->paginate(16);
 
-        return response()->json(VehicleResource::collection($vehicles), 200);
+        return VehicleResource::collection($vehicles);
     }
 
     /**

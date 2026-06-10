@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FleetControl - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#E8E8E8',
+                        surface: '#f9f9f9',
+                        'surface-dim': '#dadada',
+                        'surface-bright': '#f9f9f9',
+                        'surface-container-lowest': '#ffffff',
+                        'surface-container-low': '#f4f3f3',
+                        'surface-container': '#eeeeee',
+                        'surface-container-high': '#e8e8e8',
+                        'surface-container-highest': '#e2e2e2',
+                        primary: '#1a1a1a',
+                        'on-primary': '#ffffff',
+                        'primary-container': '#333333',
+                        'on-primary-container': '#f0f0f0',
+                        secondary: '#4d4d4d',
+                        'on-secondary': '#ffffff',
+                        'secondary-container': '#e6e6e6',
+                        'on-secondary-container': '#1a1a1a',
+                        tertiary: '#666666',
+                        'on-tertiary': '#ffffff',
+                        'tertiary-container': '#f0f0f0',
+                        'on-tertiary-container': '#1a1a1a',
+                        error: '#ff4d4d',
+                        'on-error': '#ffffff',
+                        'error-container': '#ffe6e6',
+                        'on-error-container': '#cc0000',
+                        outline: '#b3b3b3',
+                        'outline-variant': '#cccccc',
+                        'inverse-surface': '#1a1a1a',
+                        'inverse-on-surface': '#f0f0f0',
+                        'inverse-primary': '#e6e6e6',
+                        'on-surface': '#1a1a1a',
+                        'on-surface-variant': '#4d4d4d',
+                        success: '#34D399',
+                        warning: '#FBBF24',
+                        info: '#60A5FA'
+                    },
+                    borderRadius: {
+                        'none': '0',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '8px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        '2xl': '32px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'sidebar-width': '280px',
+                    },
+                    fontFamily: {
+                        'sans': ['"DM Sans"', 'sans-serif'],
+                        'mono-md': ['"JetBrains Mono"', 'monospace'],
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #E8E8E8;
+            color: #1a1a1a;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .main-panel {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="w-sidebar-width h-screen fixed left-0 top-0 bg-transparent flex flex-col py-8 z-50">
+<div class="px-8 mb-12 flex items-center gap-4">
+<!-- Shield Logo (quadrant cutout style) -->
+<svg fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
+<circle cx="16" cy="16" fill="#1A1A1A" r="16"></circle>
+<path d="M16 2V16H30C30 8.26801 23.732 2 16 2Z" fill="#E8E8E8"></path>
+<path d="M16 30V16H2C2 23.732 8.26801 30 16 30Z" fill="#E8E8E8"></path>
+<line stroke="#1A1A1A" stroke-width="1.5" x1="16" x2="16" y1="2" y2="30"></line>
+<line stroke="#1A1A1A" stroke-width="1.5" x1="2" x2="30" y1="16" y2="16"></line>
+</svg>
+<h1 class="text-xl font-medium tracking-tight text-primary">FleetControl</h1>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Active Tab -->
+<div class="px-4">
+<div class="mb-2">
+<div class="flex items-center justify-between px-4 py-2 text-sm text-on-surface-variant font-medium">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+<span>Dashboard</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">expand_less</span>
+</div>
+<!-- Nested items -->
+<div class="ml-4 pl-3 border-l border-outline-variant/50 space-y-1">
+<a class="block bg-white text-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm flex items-center justify-between" href="#">
+                            Overview
+                        </a>
+<a class="block text-on-surface-variant hover:text-primary px-4 py-2 text-sm transition-colors flex items-center justify-between" href="#">
+                            Alerts
+                            <span class="bg-error-container text-on-error-container text-xs px-2 py-0.5 rounded-full">3</span>
+</a>
+<a class="block text-on-surface-variant hover:text-primary px-4 py-2 text-sm transition-colors" href="#">
+                            Reports
+                        </a>
+</div>
+</div>
+<div class="mt-4 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-2.5 rounded-lg text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+<span>Vehicles</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-2.5 rounded-lg text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span>Fleets</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-2.5 rounded-lg text-sm transition-colors flex justify-between" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Drivers</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-2.5 rounded-lg text-sm transition-colors flex justify-between" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">route</span>
+<span>Routes</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary px-4 py-2.5 rounded-lg text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">local_gas_station</span>
+<span>Fuel</span>
+</a>
+</div>
+</div>
+</div>
+<div class="mt-auto px-8 pb-8">
+<a class="flex items-center gap-3 text-on-surface-variant hover:text-primary text-sm transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="ml-[280px] flex-1 flex flex-col min-h-screen p-8">
+<!-- Top Section -->
+<header class="flex justify-between items-center mb-8">
+<h2 class="text-4xl tracking-tight text-primary">Dashboard <span class="font-bold">operativo</span></h2>
+<div class="flex items-center gap-4 bg-white px-4 py-2 rounded-full shadow-sm">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<div class="w-px h-4 bg-outline-variant/50"></div>
+<div class="flex items-center gap-2 cursor-pointer">
+<span class="text-sm font-medium">Today</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+<div class="w-px h-4 bg-outline-variant/50"></div>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcPvM0-I78ZcAVnjSsTgbzEwY1I8GJIeADCEtcC7ZVM4hVm4N9Tnh9ycWh99ATGX1BpYuEvpMXnfK4iEpBKUgKPrxdAFl4lJp8tX15SljJZL7NK5zfhkb4K9lyjWa16IzgE_6H3c0i74YLoOe42m0Ic_c5JXywAvPyndv0-h_mlhgvpOg9HmRlwqGJMjK1zFeFiRL_Y14O4kgg1WgjJ_d4uYp1UFUqQmLQ1vS8FzDMwBXg3av6ASjaLofYBLjfalv4wxbqshbUCQ"/>
+</div>
+</div>
+</header>
+<!-- Main Panel Canvas -->
+<main class="main-panel p-8 flex-1 flex flex-col gap-8">
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric 1: Vehículos Disponibles -->
+<div class="bg-[#F8F9FA] rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-center justify-between z-10">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">directions_car</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">more_horiz</span>
+</div>
+<div class="mt-12 z-10">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="text-lg font-medium text-primary">Disponibles</h3>
+<span class="material-symbols-outlined text-[14px] text-outline">help</span>
+</div>
+<div class="text-[56px] leading-none font-bold text-primary tracking-tighter mb-4">42</div>
+<div class="flex items-center gap-2 text-sm">
+<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md flex items-center gap-1 font-medium text-xs">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span>
+                                5.2%
+                            </span>
+<span class="text-on-surface-variant text-xs">vs last week</span>
+</div>
+</div>
+<!-- Decorative Sparkline -->
+<svg class="absolute bottom-6 right-6 w-32 h-16" preserveaspectratio="none" viewbox="0 0 100 50">
+<path d="M0,50 L10,40 L30,45 L50,20 L70,30 L90,10 L100,25" fill="none" stroke="#34D399" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Metric 2: En Ruta -->
+<div class="bg-[#F8F9FA] rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-center justify-between z-10">
+<div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">route</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px] opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">more_horiz</span>
+</div>
+<div class="mt-12 z-10">
+<div class="flex items-center gap-2 mb-1">
+<h3 class="text-lg font-medium text-primary">En Ruta</h3>
+<span class="material-symbols-outlined text-[14px] text-outline">help</span>
+</div>
+<div class="text-[56px] leading-none font-bold text-primary tracking-tighter mb-4">18</div>
+<div class="flex items-center gap-2 text-sm">
+<span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-md flex items-center gap-1 font-medium text-xs">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span>
+                                12.4%
+                            </span>
+<span class="text-on-surface-variant text-xs">vs last week</span>
+</div>
+</div>
+<!-- Decorative Sparkline -->
+<svg class="absolute bottom-6 right-6 w-32 h-16" preserveaspectratio="none" viewbox="0 0 100 50">
+<path d="M0,50 L20,35 L40,40 L60,15 L80,25 L100,5" fill="none" stroke="#60A5FA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Vertical Stack for smaller metrics -->
+<div class="flex flex-col gap-6">
+<!-- En Mantenimiento -->
+<div class="bg-[#F8F9FA] rounded-2xl p-5 flex items-center justify-between flex-1">
+<div>
+<div class="text-sm font-medium text-on-surface-variant mb-1 flex items-center gap-2">
+                                En Mantenimiento
+                            </div>
+<div class="text-3xl font-bold text-primary tracking-tight">5</div>
+</div>
+<div class="w-16 h-8">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 50">
+<path d="M0,25 L20,35 L40,15 L60,45 L80,10 L100,25" fill="none" stroke="#FBBF24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Abastecimiento Pendiente -->
+<div class="bg-[#F8F9FA] rounded-2xl p-5 flex items-center justify-between flex-1">
+<div>
+<div class="text-sm font-medium text-on-surface-variant mb-1 flex items-center gap-2">
+                                Abast. Pendiente
+                            </div>
+<div class="text-3xl font-bold text-primary tracking-tight">3</div>
+</div>
+<div class="w-16 h-8">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 50">
+<path d="M0,25 L30,25 L40,10 L60,40 L70,25 L100,25" fill="none" stroke="#ff4d4d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Tables Section -->
+<div class="mt-4 flex-1">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-medium text-primary">Últimos Mantenimientos</h3>
+<button class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 bg-surface-container px-3 py-1.5 rounded-md">
+                        Ver todos
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-sm text-on-surface-variant border-b border-outline-variant/30">
+<th class="pb-3 font-normal w-32">Vehicle Plate</th>
+<th class="pb-3 font-normal">Description</th>
+<th class="pb-3 font-normal w-40">Date</th>
+<th class="pb-3 font-normal text-right w-32">Cost</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-outline-variant/20 hover:bg-surface-bright/50 transition-colors group">
+<td class="py-4 font-mono-md text-primary">TRK-901</td>
+<td class="py-4 text-on-surface">Cambio de Aceite y Filtros - Preventivo 10k</td>
+<td class="py-4 text-on-surface-variant">Oct 24, 2023</td>
+<td class="py-4 text-right font-mono-md text-primary">$ 450.00</td>
+</tr>
+<tr class="border-b border-outline-variant/20 hover:bg-surface-bright/50 transition-colors group">
+<td class="py-4 font-mono-md text-primary">VNN-234</td>
+<td class="py-4 text-on-surface">Revisión de Sistema de Frenos</td>
+<td class="py-4 text-on-surface-variant">Oct 22, 2023</td>
+<td class="py-4 text-right font-mono-md text-primary">$ 1,200.00</td>
+</tr>
+<tr class="border-b border-outline-variant/20 hover:bg-surface-bright/50 transition-colors group">
+<td class="py-4 font-mono-md text-primary">LGT-567</td>
+<td class="py-4 text-on-surface">Reemplazo de Neumáticos Delanteros</td>
+<td class="py-4 text-on-surface-variant">Oct 20, 2023</td>
+<td class="py-4 text-right font-mono-md text-primary">$ 890.50</td>
+</tr>
+<tr class="hover:bg-surface-bright/50 transition-colors group">
+<td class="py-4 font-mono-md text-primary">MTC-112</td>
+<td class="py-4 text-on-surface">Alineación y Balanceo</td>
+<td class="py-4 text-on-surface-variant">Oct 18, 2023</td>
+<td class="py-4 text-right font-mono-md text-primary">$ 120.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+</body></html>
